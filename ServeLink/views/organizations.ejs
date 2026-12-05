@@ -1,6 +1,6 @@
 <%- include("partials/header") %>
 
-<p class="content-section"><a class="primary-button" href="/manage/organization/new">Add Organization</a></p>
+<% if (isAdmin) { %><p class="content-section"><a class="primary-button" href="/manage/organization/new">Add Organization</a></p><% } %>
 <section class="page-hero">
   <span class="hero-label">OUR ENGINEERING COMMUNITY</span>
   <h1>Engineering Organizations</h1>
@@ -19,7 +19,7 @@
     </p>
   </div>
 
-  <p class="organization-add-link"><a class="primary-button" href="/new-organization">Add an Organization</a></p>\n\n  <div class="card-grid">
+  \n\n  <div class="card-grid">
 
     <% if (organizations && organizations.length > 0) { %>
 

@@ -32,6 +32,9 @@
     <a href="/associations" class="primary-button">
       Get Started →
     </a>
+    <% if (isLoggedIn) { %>
+      <p><a href="/dashboard" class="secondary-button">Go to my dashboard</a></p>
+    <% } %>
 
   </div>
 </section>

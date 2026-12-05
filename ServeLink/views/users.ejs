@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<section class="page-hero" aria-labelledby="users-heading">
+  <span class="hero-label">ADMINISTRATION</span>
+  <h1 id="users-heading">Registered Users</h1>
+  <p>Review registered KYUES accounts and their assigned access roles.</p>
+</section>
+<section class="content-section">
+  <div class="section-heading">
+    <h2>All accounts</h2>
+    <p><%= users.length %> registered account<%= users.length === 1 ? '' : 's' %>.</p>
+  </div>
+  <% if (users.length) { %>
+    <div class="users-table-wrap">
+      <table class="users-table">
+        <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+          <% users.forEach((user) => { %>
+            <tr><td><%= user.name %></td><td><%= user.email %></td><td><span class="role-badge <%= user.role_name === 'admin' ? 'role-admin' : 'role-user' %>"><%= user.role_name %></span></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %><p>No users have registered yet.</p><% } %>
+</section>
+<%- include('partials/footer') %>

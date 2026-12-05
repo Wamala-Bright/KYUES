@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import router from './src/routes.js';
 import { testConnection } from './src/models/db.js';
 import flashMiddleware from './src/middleware/flash.js';
+import { ensureAdminUser } from './src/models/users.js';
 
 dotenv.config();
 
@@ -32,12 +33,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// Make the environment available in every EJS view.
-app.use((req, res, next) => {
-  res.locals.NODE_ENV = NODE_ENV;
-  next();
-});
-
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -54,6 +49,15 @@ app.use(session({
     maxAge: 60 * 60 * 1000
   }
 }));
+
+// Make authentication state and environment available to every EJS view.
+app.use((req, res, next) => {
+  res.locals.NODE_ENV = NODE_ENV;
+  res.locals.isLoggedIn = Boolean(req.session?.user);
+  res.locals.currentUser = req.session?.user || null;
+  res.locals.isAdmin = req.session?.user?.role_name === 'admin';
+  next();
+});
 
 app.use(flashMiddleware);
 app.use(router);
@@ -86,6 +90,8 @@ const server = app.listen(port, async () => {
   try {
     await testConnection();
     console.log('Database connection successful.');
+    const adminId = await ensureAdminUser();
+    console.log(`Dedicated admin testing account is ready (user ID: ${adminId}).`);
   } catch (error) {
     console.error('Database connection failed:', error.message);
     console.error('Check DATABASE_URL in your .env file.');

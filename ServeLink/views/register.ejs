@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Create Your Account</h1>
+    <p>Register for the KYUES student community.</p>
+    <form action="/register" method="POST">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" minlength="2" maxlength="100" autocomplete="name" required>
+
+      <label for="email">Email address (username)</label>
+      <input type="email" id="email" name="email" maxlength="100" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+      <small>Password must contain at least 8 characters.</small>
+
+      <button type="submit" class="primary-button">Register</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</section>
+<%- include('partials/footer') %>

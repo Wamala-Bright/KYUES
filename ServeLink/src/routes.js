@@ -17,12 +17,15 @@ import {
   showCategoryDetailsPage
 } from './controllers/categories.js';
 import { testErrorPage, showNotFoundPage } from './controllers/errors.js';
+import {
+  registrationValidation, loginValidation,
+  showUserRegistrationForm, processUserRegistrationForm,
+  showLoginForm, processLoginForm, processLogout, showDashboard, showUsersPage
+} from './controllers/users.js';
 import { showCreate, showEdit, save, showAssign, saveAssign, managementValidation } from './controllers/management.js';
+import { requireLogin, requireRole } from './middleware/auth.js';
 import {
   showAssociationsPage,
-  showLoginPage,
-  showSignupPage,
-  showDashboardPage,
   showShopPage,
   showEventsPage,
   showFamilyPage,
@@ -36,23 +39,28 @@ const router = express.Router();
 router.get('/', showHomePage);
 router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
-router.get('/new-organization', showNewOrganizationForm);
-router.post('/new-organization', organizationValidation, processNewOrganizationForm);
+router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
+router.post('/new-organization', requireRole('admin'), organizationValidation, processNewOrganizationForm);
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
 router.get('/categories', showCategoriesPage);
-router.get('/manage/:type/new', showCreate);
-router.get('/manage/:type/:id/edit', showEdit);
-router.post('/manage/:type/new', managementValidation, save);
-router.post('/manage/:type/:id/edit', managementValidation, save);
-router.get('/project/:id/categories', showAssign);
-router.post('/project/:id/categories', saveAssign);
+router.get('/manage/:type/new', requireRole('admin'), showCreate);
+router.get('/manage/:type/:id/edit', requireRole('admin'), showEdit);
+router.post('/manage/:type/new', requireRole('admin'), managementValidation, save);
+router.post('/manage/:type/:id/edit', requireRole('admin'), managementValidation, save);
+router.get('/project/:id/categories', requireRole('admin'), showAssign);
+router.post('/project/:id/categories', requireRole('admin'), saveAssign);
 router.get('/category/:id', showCategoryDetailsPage);
 
 router.get('/associations', showAssociationsPage);
-router.get('/login', showLoginPage);
-router.get('/signup', showSignupPage);
-router.get('/dashboard', showDashboardPage);
+router.get('/register', showUserRegistrationForm);
+router.post('/register', registrationValidation, processUserRegistrationForm);
+router.get('/signup', (req, res) => res.redirect('/register'));
+router.get('/login', showLoginForm);
+router.post('/login', loginValidation, processLoginForm);
+router.get('/logout', processLogout);
+router.get('/dashboard', requireLogin, showDashboard);
+router.get('/users', requireRole('admin'), showUsersPage);
 router.get('/shop', showShopPage);
 router.get('/events', showEventsPage);
 router.get('/family', showFamilyPage);
