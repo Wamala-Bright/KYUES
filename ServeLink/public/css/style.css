@@ -1167,3 +1167,31 @@ body {
   border: 1px solid #badbcc;
 }
 \n.organization-add-link { margin: 0 0 25px; text-align: right; }\n
+
+/* Flash feedback for form validation and successful actions. */
+.flash-messages {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 1rem auto;
+}
+.flash-message {
+  margin: 0.5rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.flash-error {
+  color: #842029;
+  background: #f8d7da;
+  border: 1px solid #f5c2c7;
+}
+.flash-success {
+  color: #0f5132;
+  background: #d1e7dd;
+  border: 1px solid #badbcc;
+}
+.management-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}

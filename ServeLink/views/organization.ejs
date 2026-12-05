@@ -37,7 +37,10 @@
     <p>No service projects are currently listed for this organization.</p>
   <% } %>
 
-  <p><a href="/organizations">← All organizations</a></p>
+  <p class="management-actions">
+    <a class="primary-button" href="/manage/organization/<%= organization.organization_id %>/edit">Edit Organization</a>
+    <a href="/organizations">← All organizations</a>
+  </p>
 </section>
 
 <%- include('partials/footer') %>

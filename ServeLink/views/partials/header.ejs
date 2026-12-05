@@ -24,3 +24,15 @@
   </header>
 
   <main>
+    <% if (typeof flash === 'function') { const messages = flash(); %>
+      <% if (messages.error && messages.error.length) { %>
+        <div class="flash-messages" role="alert" aria-live="assertive">
+          <% messages.error.forEach((message) => { %><p class="flash-message flash-error"><%= message %></p><% }) %>
+        </div>
+      <% } %>
+      <% if (messages.success && messages.success.length) { %>
+        <div class="flash-messages" role="status" aria-live="polite">
+          <% messages.success.forEach((message) => { %><p class="flash-message flash-success"><%= message %></p><% }) %>
+        </div>
+      <% } %>
+    <% } %>
