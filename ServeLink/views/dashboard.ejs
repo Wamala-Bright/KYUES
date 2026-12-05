@@ -1,69 +1,166 @@
 <%- include("partials/header") %>
 
-<section class="dashboard-welcome">
-  <div>
-    <span class="hero-label">SIGNED-IN ACCOUNT</span>
-    <h2>Welcome, <%= name %></h2>
-    <p>Email: <%= email %></p>
-    <p>Role: <%= role_name %></p>
+\<section class="dashboard-welcome">
+&#x20; \<div>
+&#x20;   \<span class="hero-label">SIGNED-IN ACCOUNT\</span>
+&#x20;   \<h2>Welcome, <%= name %>\</h2>
+&#x20;   \<p>Email: <%= email %>\</p>
+&#x20;   \<p>Role: <%= role_name %>\</p>
+&#x20; \</div>
+
+&#x20; \<div>
+&#x20;   \<span class="hero-label">KYUES STUDENT PORTAL\</span>
+&#x20;   \<h1>Welcome to KYUES\</h1>
+&#x20;   \<p>Your engineering community. Your opportunities. Your future.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="association-badge">     \<span>YOUR ASSOCIATION\</span>     \<h2><%= association %>\</h2>   \</div> \</section>
+
+\<section class="dashboard-section">   \<div class="section-heading">     \<h2>Your Student Community\</h2>     \<p>Everything you need to stay connected and involved.\</p>   \</div>
+
+&#x20; \<div class="dashboard-grid">
+
+```
+<a href="/dashboard?association=<%= association %>" class="dashboard-card">
+  <span class="dashboard-icon">🏠</span>
+  <h3>Home</h3>
+  <p>Get the latest student announcements and updates.</p>
+</a>
+
+<a href="/shop?association=<%= association %>" class="dashboard-card">
+  <span class="dashboard-icon">🛒</span>
+  <h3>KYUES Shop</h3>
+  <p>Explore affordable PPE and engineering supplies.</p>
+</a>
+
+<a href="/events?association=<%= association %>" class="dashboard-card">
+  <span class="dashboard-icon">📅</span>
+  <h3>Events</h3>
+  <p>Discover upcoming activities, workshops and networking events.</p>
+</a>
+
+<a href="/family?association=<%= association %>" class="dashboard-card">
+  <span class="dashboard-icon">🤝</span>
+  <h3><%= association %> Family</h3>
+  <p>Connect with fellow association members.</p>
+</a>
+
+<a href="/membership?association=<%= association %>" class="dashboard-card">
+  <span class="dashboard-icon">🎓</span>
+  <h3>Membership</h3>
+  <p>Explore membership information and benefits.</p>
+</a>
+
+<a href="/questions?association=<%= association %>" class="dashboard-card">
+  <span class="dashboard-icon">💬</span>
+  <h3>Question Box</h3>
+  <p>Ask questions and get assistance from the community.</p>
+</a>
+```
+
+&#x20; \</div>
+\</section>
+
+\<!-- KYUES PROJECT PHOTO GALLERY -->
+
+\<section class="dashboard-section photo-gallery-section">
+
+&#x20; \<div class="section-heading">
+&#x20;   \<span>EXPLORE KYUES\</span>
+&#x20;   \<h2>Our Project Gallery\</h2>
+&#x20;   \<p>Discover the projects and activities that make our engineering community stronger. Share your favourite pictures with friends.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="photo-gallery">
+
+```
+<article class="photo-card">
+  <a href="/images/environment.jpg" target="_blank" rel="noopener">
+    <img src="/images/environment.jpg"
+         alt="KYUES environmental projects"
+         loading="lazy">
+  </a>
+  <div class="photo-info">
+    <span class="card-tag">Environmental</span>
+    <h3>Environmental Projects</h3>
+    <p>Supporting environmental awareness and sustainability.</p>
+    <div class="photo-actions">
+      <a href="/images/environment.jpg" target="_blank" rel="noopener" class="photo-view">View Photo</a>
+      <button type="button" class="photo-share"
+        onclick="sharePhoto('Environmental Projects', '/images/environment.jpg')">
+        Share ↗
+      </button>
+    </div>
   </div>
-  <div>
-    <span class="hero-label">KYUES STUDENT PORTAL</span>
-    <h1>Welcome to KYUES</h1>
-    <p>Your engineering community. Your opportunities. Your future.</p>
+</article>
+
+<article class="photo-card">
+  <a href="/images/health.jfif" target="_blank" rel="noopener">
+    <img src="/images/health.jfif"
+         alt="KYUES health and wellness activities"
+         loading="lazy">
+  </a>
+  <div class="photo-info">
+    <span class="card-tag">Health and Wellness</span>
+    <h3>Health and Wellness Campaigns</h3>
+    <p>Promoting healthy lifestyles and student wellbeing.</p>
+    <div class="photo-actions">
+      <a href="/images/health.jfif" target="_blank" rel="noopener" class="photo-view">View Photo</a>
+      <button type="button" class="photo-share"
+        onclick="sharePhoto('Health and Wellness Campaigns', '/images/health.jfif')">
+        Share ↗
+      </button>
+    </div>
   </div>
+</article>
 
-  <div class="association-badge">
-    <span>YOUR ASSOCIATION</span>
-    <h2><%= association %></h2>
+<article class="photo-card">
+  <a href="/images/education.jpg" target="_blank" rel="noopener">
+    <img src="/images/education.jpg"
+         alt="KYUES educational projects"
+         loading="lazy">
+  </a>
+  <div class="photo-info">
+    <span class="card-tag">Educational</span>
+    <h3>Academic Mentorship</h3>
+    <p>Encouraging academic growth, learning and mentorship.</p>
+    <div class="photo-actions">
+      <a href="/images/education.jpg" target="_blank" rel="noopener" class="photo-view">View Photo</a>
+      <button type="button" class="photo-share"
+        onclick="sharePhoto('Academic Mentorship', '/images/education.jpg')">
+        Share ↗
+      </button>
+    </div>
   </div>
-</section>
+</article>
 
-<section class="dashboard-section">
-  <div class="section-heading">
-    <h2>Your Student Community</h2>
-    <p>Everything you need to stay connected and involved.</p>
+<article class="photo-card">
+  <a href="/images/community_outreach.jfif" target="_blank" rel="noopener">
+    <img src="/images/community_outreach.jfif"
+         alt="KYUES community outreach"
+         loading="lazy">
+  </a>
+  <div class="photo-info">
+    <span class="card-tag">Community Service</span>
+    <h3>Community Outreach</h3>
+    <p>Making a positive difference through community service.</p>
+    <div class="photo-actions">
+      <a href="/images/community_outreach.jfif" target="_blank" rel="noopener" class="photo-view">View Photo</a>
+      <button type="button" class="photo-share"
+        onclick="sharePhoto('Community Outreach', '/images/community_outreach.jfif')">
+        Share ↗
+      </button>
+    </div>
   </div>
+</article>
+```
 
-  <div class="dashboard-grid">
+&#x20; \</div>
 
-    <a href="/dashboard?association=<%= association %>" class="dashboard-card">
-      <span class="dashboard-icon">🏠</span>
-      <h3>Home</h3>
-      <p>Get the latest student announcements and updates.</p>
-    </a>
+&#x20; \<p id="share-feedback" class="share-feedback" aria-live="polite">\</p>
 
-    <a href="/shop?association=<%= association %>" class="dashboard-card">
-      <span class="dashboard-icon">🛒</span>
-      <h3>KYUES Shop</h3>
-      <p>Explore affordable PPE and engineering supplies.</p>
-    </a>
+\</section>
 
-    <a href="/events?association=<%= association %>" class="dashboard-card">
-      <span class="dashboard-icon">📅</span>
-      <h3>Events</h3>
-      <p>Discover upcoming activities, workshops and networking events.</p>
-    </a>
-
-    <a href="/family?association=<%= association %>" class="dashboard-card">
-      <span class="dashboard-icon">🤝</span>
-      <h3><%= association %> Family</h3>
-      <p>Connect with fellow association members.</p>
-    </a>
-
-    <a href="/membership?association=<%= association %>" class="dashboard-card">
-      <span class="dashboard-icon">🎓</span>
-      <h3>Membership</h3>
-      <p>Explore membership information and benefits.</p>
-    </a>
-
-    <a href="/questions?association=<%= association %>" class="dashboard-card">
-      <span class="dashboard-icon">💬</span>
-      <h3>Question Box</h3>
-      <p>Ask questions and get assistance from the community.</p>
-    </a>
-
-  </div>
-</section>
+\<script> async function sharePhoto(title, imagePath) {   const imageUrl = window\.location.origin + imagePath;   const shareText = \`Check out ${title} on KYUES!\`;    try {     if (navigator.share) {       await navigator.share({         title: title,         text: shareText,         url: imageUrl       });     } else {       await navigator.clipboard.writeText(imageUrl);       document.getElementById("share-feedback").textContent =         "Photo link copied! You can now share it with your friends.";     }   } catch (error) {     if (error.name !== "AbortError") {       document.getElementById("share-feedback").textContent =         "Unable to share this photo. Try opening it and copying its link.";     }   } } \</script>
 
 <%- include("partials/footer") %>
